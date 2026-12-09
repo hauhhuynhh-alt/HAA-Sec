@@ -1,4 +1,3 @@
-
 """
 HAA-Sec - Bộ xử lý sự kiện mạng từ Suricata EVE JSON.
 
@@ -99,6 +98,40 @@ def normalize_flag(value):
     return None
 
 
+TCP_FLAG_BITS = {
+    "tcp_fin": 0x01,
+    "tcp_syn": 0x02,
+    "tcp_rst": 0x04,
+    "tcp_psh": 0x08,
+    "tcp_ack": 0x10,
+    "tcp_urg": 0x20,
+}
+
+
+def decode_tcp_flags(tcp):
+    """
+    Giải mã cờ TCP từ chuỗi hex tcp_flags của Suricata.
+
+    Trả về None nếu thiếu hoặc không thể giải mã
+    trường tcp_flags.
+    """
+
+    raw_flags = tcp.get("tcp_flags")
+
+    if not isinstance(raw_flags, str):
+        return {name: None for name in TCP_FLAG_BITS}
+
+    try:
+        flags = int(raw_flags, 16)
+    except ValueError:
+        return {name: None for name in TCP_FLAG_BITS}
+
+    return {
+        name: int(bool(flags & bit))
+        for name, bit in TCP_FLAG_BITS.items()
+    }
+
+
 def process_flow_event(event):
     """Trích xuất đặc trưng từ một sự kiện FLOW."""
 
@@ -138,6 +171,8 @@ def process_flow_event(event):
         packets_per_second = None
         bytes_per_second = None
 
+    tcp_flags = decode_tcp_flags(tcp)
+
     return {
         "timestamp": event.get("timestamp"),
         "protocol": event.get("proto"),
@@ -159,12 +194,12 @@ def process_flow_event(event):
         "flow_alerted": flow.get("alerted"),
         "transactions": flow.get("tx_cnt"),
         "tcp_state": tcp.get("state"),
-        "tcp_syn": normalize_flag(tcp.get("syn")),
-        "tcp_ack": normalize_flag(tcp.get("ack")),
-        "tcp_fin": normalize_flag(tcp.get("fin")),
-        "tcp_rst": normalize_flag(tcp.get("rst")),
-        "tcp_psh": normalize_flag(tcp.get("psh")),
-        "tcp_urg": normalize_flag(tcp.get("urg")),
+        "tcp_syn": tcp_flags["tcp_syn"],
+        "tcp_ack": tcp_flags["tcp_ack"],
+        "tcp_fin": tcp_flags["tcp_fin"],
+        "tcp_rst": tcp_flags["tcp_rst"],
+        "tcp_psh": tcp_flags["tcp_psh"],
+        "tcp_urg": tcp_flags["tcp_urg"],
     }
 
 
