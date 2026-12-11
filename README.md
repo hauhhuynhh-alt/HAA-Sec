@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/ML-Isolation%20Forest-green" alt="Isolation Forest">
   <img src="https://img.shields.io/badge/Status-Research%20Prototype-yellow" alt="Research prototype">
   <a href="https://github.com/hauhhuynhh-alt/HAA-Sec/actions/workflows/python-tests.yml"><img src="https://github.com/hauhhuynhh-alt/HAA-Sec/actions/workflows/python-tests.yml/badge.svg?branch=main" alt="HAA-Sec Python CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
 </p>
 
 HAA-Sec is a cybersecurity research project investigating a hybrid security architecture that combines network intrusion detection, machine-learning-based anomaly detection, and AI-assisted security analysis.
@@ -237,33 +238,33 @@ Feature count: **4**.
 
 Total packets:
 
-$$
+\[
 P_{total}=P_{server}+P_{client}
-$$
+\]
 
 Total bytes:
 
-$$
+\[
 B_{total}=B_{server}+B_{client}
-$$
+\]
 
 Mean packet size:
 
-$$
+\[
 MPS=\frac{B_{total}}{P_{total}}
-$$
+\]
 
 Packet direction balance:
 
-$$
+\[
 PDB=\frac{P_{server}-P_{client}}{P_{total}}
-$$
+\]
 
 Byte direction balance:
 
-$$
+\[
 BDB=\frac{B_{server}-B_{client}}{B_{total}}
-$$
+\]
 
 Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and timestamps are retained as metadata for traceability and auditing. They are not used as model input features in the documented feature matrices.
 
@@ -273,9 +274,9 @@ Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and times
 
 Isolation Forest is used as an unsupervised anomaly detection algorithm. The experimental pipelines apply logarithmic preprocessing to non-negative features:
 
-$$
+\[
 x'=\log(1+x)
-$$
+\]
 
 For Variant C, signed directional balance features remain on their original scale. Preprocessing and model fitting are performed separately for the corresponding evaluation training sets or folds.
 
