@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+
+message: >-
+  If you use HAA-Sec in your research, please cite this software
+  using the metadata below.
+
+title: "HAA-Sec: Hybrid AI-Assisted Security"
+
+type: software
+
+authors:
+  - family-names: "Huynh"
+    given-names: "Trung Hau"
+
+abstract: >-
+  HAA-Sec is a cybersecurity research prototype investigating
+  the integration of network intrusion detection, machine
+  learning-based anomaly detection, and AI-assisted security
+  analysis. The current implementation processes Suricata
+  network telemetry, engineers network-flow features, and
+  evaluates Isolation Forest through controlled HTTP
+  experiments, cross-session evaluation, repeat-index
+  holdout, feature deviation, and local perturbation analysis.
+
+keywords:
+  - Cybersecurity
+  - Network Intrusion Detection
+  - Anomaly Detection
+  - Machine Learning
+  - Isolation Forest
+  - Suricata
+  - Network Traffic Analysis
+  - Research Software
+
+repository-code: "https://github.com/hauhhuynhh-alt/HAA-Sec"
+
+url: "https://github.com/hauhhuynhh-alt/HAA-Sec"
