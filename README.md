@@ -2,21 +2,22 @@
 ### Hybrid AI-Assisted Security — A Hybrid AI-Assisted Cybersecurity Research Prototype
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.14-blue?logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/Suricata-8.0.8-orange" alt="Suricata">
-  <img src="https://img.shields.io/badge/ML-Isolation%20Forest-green" alt="Machine Learning">
-  <img src="https://img.shields.io/badge/Status-Research%20Prototype-yellow" alt="Research Prototype">
+  <img src="https://img.shields.io/badge/Python-3.14-blue?logo=python" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/Suricata-8.0.8-orange" alt="Suricata 8.0.8">
+  <img src="https://img.shields.io/badge/ML-Isolation%20Forest-green" alt="Isolation Forest">
+  <img src="https://img.shields.io/badge/Status-Research%20Prototype-yellow" alt="Research prototype">
+  <a href="https://github.com/hauhhuynhh-alt/HAA-Sec/actions/workflows/python-tests.yml"><img src="https://github.com/hauhhuynhh-alt/HAA-Sec/actions/workflows/python-tests.yml/badge.svg?branch=main" alt="HAA-Sec Python CI"></a>
 </p>
 
-HAA-Sec is a cybersecurity research project investigating a hybrid security architecture that combines network intrusion detection, machine learning-based anomaly detection, and AI-assisted security analysis.
+HAA-Sec is a cybersecurity research project investigating a hybrid security architecture that combines network intrusion detection, machine-learning-based anomaly detection, and AI-assisted security analysis.
 
-The current implementation focuses on processing Suricata network telemetry, engineering network-flow features, and evaluating Isolation Forest models through controlled HTTP experiments.
+The current implementation processes Suricata network telemetry, correlates controlled HTTP experiments with network-flow events, engineers numerical network-flow features, and evaluates Isolation Forest through controlled experiments.
 
-> **Research status:** HAA-Sec is an experimental research prototype. Its machine-learning outputs identify anomaly candidates; they do not independently confirm malicious activity or successful intrusion detection.
+> **Research status:** HAA-Sec is an experimental research prototype. Its machine-learning outputs identify **anomaly candidates**; they do not independently confirm malicious activity or successful intrusion detection. LLM-assisted analysis and automated incident response are planned extensions, not completed capabilities.
 
 ---
 
-# Table of Contents
+## Table of Contents
 
 - [1. Overview](#1-overview)
 - [2. Research Objectives](#2-research-objectives)
@@ -31,7 +32,7 @@ The current implementation focuses on processing Suricata network telemetry, eng
 - [11. Installation](#11-installation)
 - [12. Suricata Configuration](#12-suricata-configuration)
 - [13. Running the Project](#13-running-the-project)
-- [14. Testing](#14-testing)
+- [14. Testing and Continuous Integration](#14-testing-and-continuous-integration)
 - [15. Data Management and Privacy](#15-data-management-and-privacy)
 - [16. Research Limitations](#16-research-limitations)
 - [17. Future Research Directions](#17-future-research-directions)
@@ -42,55 +43,43 @@ The current implementation focuses on processing Suricata network telemetry, eng
 
 ## 1. Overview
 
-HAA-Sec (Hybrid AI-Assisted Security) investigates the integration of traditional network intrusion detection and machine learning-based anomaly detection within a hybrid cybersecurity architecture.
+HAA-Sec (Hybrid AI-Assisted Security) explores how conventional network intrusion detection and machine learning-based anomaly detection can complement one another within a hybrid cybersecurity architecture.
 
-The project uses Suricata to collect network telemetry and Python to process, correlate, and transform network-flow events into numerical feature representations.
+Suricata is used to collect network telemetry. Python modules parse EVE JSON events, correlate controlled experiments with network flows, validate datasets, and construct numerical feature matrices. Isolation Forest is then used to identify observations that differ from a learned reference distribution.
 
-Isolation Forest is then used to identify observations that differ from the learned reference distribution.
+The current empirical work examines model behavior through:
 
-The research also investigates model behavior through cross-session evaluation, repeat-index holdout, prediction consensus, feature deviation, and local feature perturbation.
-
-The long-term objective is to establish a foundation for AI-assisted security analysis, including future integration of Large Language Models (LLMs).
-
-### Current Implementation
-
-- Suricata network telemetry collection.
-- EVE JSON event processing.
-- Network-flow feature extraction.
-- Controlled experiment-to-flow correlation.
-- Dataset quality and integrity auditing.
-- Multiple network-flow feature representations.
-- Isolation Forest anomaly detection.
+- Controlled HTTP experiments.
 - Cross-session evaluation.
-- Repeat-index holdout evaluation.
-- Prediction consensus analysis.
+- Repeat-index holdout.
+- Prediction consensus across feature variants.
 - Feature deviation analysis.
 - Local feature perturbation analysis.
 
+The longer-term objective is to investigate AI-assisted security analysis, including possible integration of Large Language Models (LLMs).
+
 ## 2. Research Objectives
 
-The main objectives of HAA-Sec are:
-
-1. Investigate the integration of network intrusion detection and machine learning.
-2. Collect and process network-flow events using Suricata.
-3. Develop structured network-flow feature representations.
+1. Collect and process network-flow events using Suricata.
+2. Develop traceable datasets from Suricata EVE JSON telemetry and controlled experiment manifests.
+3. Engineer multiple numerical representations of network-flow behavior.
 4. Evaluate unsupervised anomaly detection using Isolation Forest.
-5. Study the influence of feature selection on anomaly detection behavior.
-6. Investigate model consistency across experimental sessions and repeated observations.
-7. Explore feature-level deviations and local model sensitivity.
+5. Study the effect of feature representation on model predictions.
+6. Examine prediction consistency across experimental sessions and repeated observations.
+7. Investigate feature deviations and local model sensitivity.
 8. Establish a foundation for future LLM-assisted security analysis.
 
 ## 3. System Architecture
 
-The current experimental pipeline follows this workflow:
+The implemented experimental workflow is summarized below.
 
 ```mermaid
 flowchart TD
     A["Controlled HTTP Traffic"] --> B["Suricata IDS"]
     B --> C["EVE JSON Events"]
     C --> D["Python Event Processing"]
-    D --> E["Flow Correlation"]
-    E --> F["Data Quality and Integrity Audit"]
+    D --> E["Experiment-to-Flow Correlation"]
+    E --> F["Data Quality and Integrity Auditing"]
     F --> G["Feature Engineering"]
     G --> H["Feature Variants A / B / C"]
     H --> I["Isolation Forest"]
@@ -103,152 +92,104 @@ flowchart TD
     M --> N
 ```
 
-### Main Components
-
 | Component | Technology | Responsibility |
 |---|---|---|
-| Network Monitoring | Suricata | Collect network telemetry and generate IDS events |
-| Event Processing | Python | Parse and process EVE JSON records |
-| Flow Correlation | Python / Pandas | Associate controlled experiments with network flows |
-| Data Auditing | Python | Validate data integrity and consistency |
-| Feature Engineering | NumPy / Pandas | Generate numerical network-flow features |
-| Anomaly Detection | Scikit-learn | Apply Isolation Forest |
-| Experimental Analysis | Python | Evaluate prediction behavior and feature sensitivity |
+| Network monitoring | Suricata | Collect network telemetry and generate IDS events |
+| Event processing | Python | Parse and process EVE JSON records |
+| Flow correlation | Python / Pandas | Associate controlled experiments with network flows |
+| Data auditing | Python | Validate data integrity and consistency |
+| Feature engineering | NumPy / Pandas | Generate numerical network-flow features |
+| Anomaly detection | Scikit-learn | Apply Isolation Forest |
+| Experimental analysis | Python | Evaluate prediction behavior and feature sensitivity |
 
-The implemented experimental pipeline is operational within the controlled research environment.
-
-LLM-assisted alert analysis and automated incident response remain future research directions.
+The diagram represents the implemented experimental pipeline. It does not imply that the future LLM-assisted analysis or automated response layers have been deployed.
 
 ## 4. Documentation
 
-The repository provides technical and research documentation covering the architecture, data pipeline, experimental methodology, and research findings.
-
 | Document | Description |
 |---|---|
-| [System Architecture](docs/SYSTEM_ARCHITECTURE.md) | Overall architecture, system components, data flow, and implementation status |
+| [System Architecture](docs/SYSTEM_ARCHITECTURE.md) | Architecture, system components, data flow, and implementation status |
 | [Data Pipeline](docs/DATA_PIPELINE.md) | Suricata event processing, flow correlation, data validation, and feature engineering |
 | [Experimental Methodology](docs/EXPERIMENTAL_METHODOLOGY.md) | Dataset design, feature representations, Isolation Forest, and evaluation protocols |
 | [Research Results](docs/RESEARCH_RESULTS.md) | Cross-session results, repeat holdout, consensus, feature deviation, and perturbation findings |
-
-For a detailed understanding of the research implementation, readers are encouraged to consult these documents.
 
 ## 5. Repository Structure
 
 ```text
 HAA-Sec/
-│
-├── configs/                         # Configuration files
-│
+├── .github/
+│   └── workflows/
+│       └── python-tests.yml       # GitHub Actions CI workflow
+├── configs/                       # Configuration files
 ├── data/
-│   ├── raw/                         # Local raw experimental data
-│   └── processed/                   # Local processed datasets
-│
+│   ├── raw/                       # Local raw experimental data (not published)
+│   └── processed/                 # Local processed datasets (not published)
 ├── docs/
 │   ├── SYSTEM_ARCHITECTURE.md
 │   ├── DATA_PIPELINE.md
 │   ├── EXPERIMENTAL_METHODOLOGY.md
 │   └── RESEARCH_RESULTS.md
-│
-├── logs/                            # Local application logs
-├── notebooks/                       # Experimental notebooks
-│
+├── logs/                          # Local logs (not published)
+├── notebooks/                     # Experimental notebooks
 ├── reports/
 │   ├── cross_session/
 │   │   └── cross_session_summary.csv
-│   │
 │   └── session04/
 │       ├── session04_feature_perturbation_summary.csv
 │       ├── session04_repeat_feature_deviation_summary.csv
 │       └── session04_repeat_holdout_summary.csv
-│
-├── scripts/                         # Supporting scripts
-│
-├── src/
-│   ├── event_processor.py
-│   ├── suricata_reader.py
-│   ├── data_quality.py
-│   ├── dataset_audit.py
-│   ├── feature_builder.py
-│   ├── train_isolation_forest.py
-│   ├── correlate_session03.py
-│   ├── correlate_session04.py
-│   ├── build_session03_feature_variants.py
-│   ├── build_session04_feature_variants.py
-│   ├── run_controlled_33_variant_experiments.py
-│   ├── run_session03_experiments.py
-│   ├── run_session04_experiments.py
-│   ├── run_session04_repeat_holdout.py
-│   ├── run_cross_session_experiments.py
-│   ├── audit_session04_repeat_consensus.py
-│   ├── explain_session04_anomalies.py
-│   └── perturb_session04_anomaly_features.py
-│
+├── scripts/                       # Supporting scripts
+├── src/                           # Python source modules
 ├── tests/
 │   └── test_event_processor.py
-│
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-**Note:** `data/raw/`, `data/processed/`, and local logs are excluded from the public repository. The repository publishes selected aggregated experimental summaries under `reports/`.
+Raw captures, local processed datasets, and sensitive logs are excluded from the public repository. Only selected aggregated experimental summaries are published under `reports/`.
 
 ## 6. Technology Stack
 
 | Technology | Version / Role |
 |---|---|
 | Kali Linux | Research environment |
-| Python | 3.14.10 |
-| Suricata | 8.0.8 |
+| Python | 3.14.10 in the current development environment |
+| Suricata | 8.0.8 in the current experimental environment |
 | NumPy | Numerical computing |
 | Pandas | Data processing and analysis |
-| Scikit-learn | Machine learning |
+| Scikit-learn | Machine learning and Isolation Forest |
 | Matplotlib | Data visualization |
-| Scapy | Packet analysis |
+| Scapy | Packet analysis and network experimentation |
 | PyYAML | YAML configuration processing |
 | Joblib | Model serialization |
 | Pytest | Automated testing |
 | Oracle VirtualBox | Virtualized research environment |
 
-Exact Python dependency versions are maintained in `requirements.txt`.
+Exact Python dependency versions are listed in `requirements.txt`.
 
 ## 7. Experimental Design
 
-The current empirical prototype uses two controlled HTTP experimental sessions.
+The current empirical prototype uses two controlled HTTP experimental sessions. Requests are directed to HTTPBin endpoints in the research environment.
 
 ### 7.1 Session 03
 
-Session 03 contains 10 successful controlled HTTP experiments.
+Session 03 contains 10 successful controlled HTTP experiments:
 
-| Activity | Number of samples |
+| Activity | Samples |
 |---|---:|
 | HEAD | 3 |
 | GET | 4 |
 | POST | 3 |
 | **Total** | **10** |
 
-GET response sizes:
-
-- 1,024 bytes.
-- 8,192 bytes.
-- 16,384 bytes.
-- 65,536 bytes.
-
-POST payload sizes:
-
-- 1,024 bytes.
-- 8,192 bytes.
-- 32,768 bytes.
-
-Session 03 provides an initial controlled dataset but has limited repetition within individual activity groups.
+GET response sizes are 1,024, 8,192, 16,384, and 65,536 bytes. POST payload sizes are 1,024, 8,192, and 32,768 bytes. Session 03 provides an initial controlled dataset but has limited repetition within individual activity groups.
 
 ### 7.2 Session 04
 
-Session 04 contains 40 successful controlled HTTP experiments.
+Session 04 contains 40 successful controlled HTTP experiments, with five repetitions for each of eight activity groups.
 
-Eight activity groups are tested with five repetitions per group.
-
-| Activity | Payload / Response Size | Repetitions |
+| Activity | Payload / response size | Repetitions |
 |---|---:|---:|
 | HEAD | N/A | 5 |
 | GET1K | 1,024 bytes | 5 |
@@ -260,14 +201,7 @@ Eight activity groups are tested with five repetitions per group.
 | POST32K | 32,768 bytes | 5 |
 | **Total** | | **40** |
 
-The Session 04 experiment driver uses:
-
-- Randomized execution order.
-- Random seed: 42.
-- Two-second delay between requests.
-- Five repetitions per activity group.
-
-All 40 recorded HTTP requests completed with status code 200.
+The Session 04 experiment driver uses randomized execution order, random seed 42, and a two-second delay between requests. All 40 requests in the recorded experiment completed with HTTP status 200.
 
 ## 8. Feature Engineering
 
@@ -275,143 +209,103 @@ Three numerical feature representations are investigated.
 
 ### Variant A — Directional Traffic Volume
 
-| Feature | Description |
-|---|---|
-| `packets_to_server` | Packets transmitted to server |
-| `packets_to_client` | Packets transmitted to client |
-| `bytes_to_server` | Bytes transmitted to server |
-| `bytes_to_client` | Bytes transmitted to client |
+- `packets_to_server`
+- `packets_to_client`
+- `bytes_to_server`
+- `bytes_to_client`
 
-Feature count: **4**
+Feature count: **4**.
 
 ### Variant B — Duration and Packet Characteristics
 
-| Feature | Description |
-|---|---|
-| `duration_seconds_exact` | FLOW duration in seconds |
-| `total_packets` | Total packets in both directions |
-| `mean_packet_size` | Average bytes per packet |
+- `duration_seconds_exact`
+- `total_packets`
+- `mean_packet_size`
 
-Feature count: **3**
+Feature count: **3**.
 
 ### Variant C — Directional Balance
 
-| Feature | Description |
-|---|---|
-| `duration_seconds_exact` | FLOW duration in seconds |
-| `total_packets` | Total packets in both directions |
-| `packet_direction_balance` | Directional packet balance |
-| `byte_direction_balance` | Directional byte balance |
+- `duration_seconds_exact`
+- `total_packets`
+- `packet_direction_balance`
+- `byte_direction_balance`
 
-Feature count: **4**
+Feature count: **4**.
 
 ### Derived Feature Formulas
 
 Total packets:
 
 \[
-P_{\text{total}}=P_{\text{server}}+P_{\text{client}}
+P_{total}=P_{server}+P_{client}
 \]
 
 Total bytes:
 
 \[
-B_{\text{total}}=B_{\text{server}}+B_{\text{client}}
+B_{total}=B_{server}+B_{client}
 \]
 
 Mean packet size:
 
 \[
-MPS=\frac{B_{\text{total}}}{P_{\text{total}}}
+MPS=\frac{B_{total}}{P_{total}}
 \]
 
 Packet direction balance:
 
 \[
-PDB=\frac{P_{\text{server}}-P_{\text{client}}}{P_{\text{total}}}
+PDB=\frac{P_{server}-P_{client}}{P_{total}}
 \]
 
 Byte direction balance:
 
 \[
-BDB=\frac{B_{\text{server}}-B_{\text{client}}}{B_{\text{total}}}
+BDB=\frac{B_{server}-B_{client}}{B_{total}}
 \]
 
-Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and timestamps are maintained as metadata and are not used as model input features.
+Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and timestamps are retained as metadata for traceability and auditing. They are not used as model input features in the documented feature matrices.
 
 ## 9. Evaluation Methodology
 
 ### 9.1 Isolation Forest
 
-Isolation Forest is used as an unsupervised anomaly detection algorithm.
-
-The model identifies observations that differ from the learned reference distribution.
-
-The experimental pipelines apply logarithmic preprocessing to non-negative features:
+Isolation Forest is used as an unsupervised anomaly detection algorithm. The experimental pipelines apply logarithmic preprocessing to non-negative features:
 
 \[
 x'=\log(1+x)
 \]
 
-For Variant C, signed directional balance features remain on their original scale.
+For Variant C, signed directional balance features remain on their original scale. Preprocessing and model fitting are performed separately for the corresponding evaluation training sets or folds.
+
+Model predictions are interpreted as:
+
+- `-1`: anomaly candidate.
+- `1`: reference-distribution-like observation.
+
+These are model-generated categories, not independently verified ground-truth labels.
 
 ### 9.2 Cross-Session Evaluation
 
 Two directions are evaluated:
 
-**Session 03 → Session 04**
+- Session 03 training (10 samples) → Session 04 evaluation (40 samples).
+- Session 04 training (40 samples) → Session 03 evaluation (10 samples).
 
-- Training: 10 observations.
-- Evaluation: 40 observations.
-
-**Session 04 → Session 03**
-
-- Training: 40 observations.
-- Evaluation: 10 observations.
-
-The directions have different sample sizes and must not be interpreted as a symmetric assessment of distribution shift alone.
+Because the training and evaluation sample sizes differ between directions, the results are not a symmetric comparison of distribution shift alone.
 
 ### 9.3 Repeat-Index Holdout
 
-Session 04 uses five folds.
-
-Each fold contains:
-
-- 32 training observations.
-- 8 test observations.
-- One held-out repetition from each of eight activity groups.
-
-Each observation is evaluated exactly once per feature variant.
+Session 04 uses five folds. Each fold trains on 32 samples and tests on 8 samples, with one held-out repetition from each of the eight activity groups. Every Session 04 observation is evaluated exactly once per feature variant.
 
 This protocol evaluates held-out repetitions of known activity groups, not entirely unseen activity classes.
 
-### 9.4 Consensus Analysis
+### 9.4 Consensus, Deviation, and Perturbation
 
-Predictions from variants A, B, and C are compared for the same observations.
+Predictions from variants A, B, and C are compared for the same observations. Consensus measures agreement across feature representations; it is not independent confirmation of malicious activity.
 
-The analysis identifies:
-
-- Consistent outlier candidates (3/3).
-- Variant-sensitive observations (1/3 or 2/3).
-- Consistent reference-distribution-like observations (0/3).
-
-Consensus measures agreement between feature representations. It is not independent confirmation of malicious activity.
-
-### 9.5 Feature Deviation Analysis
-
-Individual network-flow features are compared with training-reference distributions using descriptive statistics, including medians and interquartile-range-based deviations.
-
-These statistics are descriptive and do not establish causal feature importance.
-
-### 9.6 Local Feature Perturbation
-
-One feature at a time is replaced with its corresponding training-fold median.
-
-The model recomputes the anomaly score after each replacement.
-
-This evaluates local model sensitivity. It is not SHAP attribution, causal inference, or proof that a feature causes an anomaly.
-
-For additional methodological details, see [Experimental Methodology](docs/EXPERIMENTAL_METHODOLOGY.md).
+Feature deviation analysis uses descriptive statistics relative to training-reference distributions. Local feature perturbation replaces one feature at a time with its training-fold median and recomputes the anomaly score. Perturbation is a local sensitivity analysis, not SHAP attribution or causal inference.
 
 ## 10. Experimental Results
 
@@ -419,17 +313,17 @@ For additional methodological details, see [Experimental Methodology](docs/EXPER
 
 An initial experiment uses 23 earlier controlled TLS candidates as the reference training set and 10 Session 03 HTTP observations as the evaluation set.
 
-| Variant | Anomaly Candidates | Evaluation Samples | Candidate Rate |
+| Variant | Anomaly candidates | Evaluation samples | Candidate rate |
 |---|---:|---:|---:|
 | A | 7 | 10 | 70% |
 | B | 8 | 10 | 80% |
 | C | 9 | 10 | 90% |
 
-These results are exploratory. The earlier 23 observations are controlled TLS candidates, not independently verified benign or malicious samples.
+These results are exploratory. The 23 earlier observations are controlled TLS candidates, not independently verified benign or malicious samples.
 
 ### 10.2 Cross-Session Results
 
-| Variant | Training → Evaluation | Candidates | Candidate Rate |
+| Variant | Training → evaluation | Candidates | Candidate rate |
 |---|---|---:|---:|
 | A | Session 03 → Session 04 | 15/40 | 37.5% |
 | B | Session 03 → Session 04 | 20/40 | 50.0% |
@@ -438,75 +332,69 @@ These results are exploratory. The earlier 23 observations are controlled TLS ca
 | B | Session 04 → Session 03 | 9/10 | 90.0% |
 | C | Session 04 → Session 03 | 6/10 | 60.0% |
 
-Source: [Cross-session summary](reports/cross_session/cross_session_summary.csv)
+Source: [Cross-session summary](reports/cross_session/cross_session_summary.csv).
 
 ### 10.3 Session 04 Repeat-Index Holdout
 
-| Variant | Anomaly Candidates | Evaluation Samples | Candidate Rate |
+| Variant | Anomaly candidates | Evaluation samples | Candidate rate |
 |---|---:|---:|---:|
 | A | 23 | 40 | 57.5% |
 | B | 34 | 40 | 85.0% |
 | C | 28 | 40 | 70.0% |
 
-Variant B produces the highest anomaly candidate rate under this protocol.
+Variant B produces the highest anomaly candidate rate under this protocol. A higher candidate rate does not automatically mean better detection performance.
 
-A higher candidate rate does not automatically mean better detection performance.
-
-Source: [Repeat holdout summary](reports/session04/session04_repeat_holdout_summary.csv)
+Source: [Repeat holdout summary](reports/session04/session04_repeat_holdout_summary.csv).
 
 ### 10.4 Prediction Consensus
 
-| Consensus Category | Observations | Percentage |
+| Consensus category | Observations | Percentage |
 |---|---:|---:|
 | Consistent outlier candidate (3/3) | 18 | 45% |
 | Variant-sensitive (1/3 or 2/3) | 20 | 50% |
 | Consistent reference-like (0/3) | 2 | 5% |
 | **Total** | **40** | **100%** |
 
-GET64K and POST32K show agreement across all three feature variants in the repeat-index holdout experiment.
+GET64K and POST32K show agreement across all three feature variants in the Session 04 repeat-index holdout experiment. Consensus is representation-level agreement, not attack confirmation.
 
-Source: Consensus results generated by `src/audit_session04_repeat_consensus.py`.
+Consensus details are generated by `src/audit_session04_repeat_consensus.py`.
 
 ### 10.5 Feature Deviation Analysis
 
 The published feature deviation summary contains 112 grouped records.
 
-The analysis shows that:
+| Variant | Prediction category | Feature records | Median absolute deviation | Outside 1.5-IQR fence |
+|---|---|---:|---:|---:|
+| A | Outlier candidates | 92 | 0.5912 | 7 |
+| A | Reference-like | 68 | 0.3039 | 0 |
+| B | Outlier candidates | 102 | 0.5370 | 0 |
+| B | Reference-like | 18 | 0.2292 | 0 |
+| C | Outlier candidates | 112 | 0.5299 | 3 |
+| C | Reference-like | 48 | 0.2413 | 0 |
 
-- Variant A has 7 candidate feature records outside the 1.5-IQR fence.
-- Variant B has 0 candidate feature records outside the 1.5-IQR fence.
-- Variant C has 3 candidate feature records outside the 1.5-IQR fence.
+These are descriptive univariate statistics. They do not establish causal feature importance or fully explain multivariate model decisions.
 
-The results illustrate that individual univariate extremes do not explain all multivariate anomaly candidate predictions.
+Source: [Feature deviation summary](reports/session04/session04_repeat_feature_deviation_summary.csv).
 
-Source: [Feature deviation summary](reports/session04/session04_repeat_feature_deviation_summary.csv)
+### 10.6 Local Feature Perturbation
 
-### 10.6 Feature Perturbation Analysis
-
-The perturbation experiment reconstructed the original fold models and matched all 120 previously saved anomaly scores within the configured tolerance of \(10^{-8}\).
+The perturbation experiment reconstructed the original fold models and matched all 120 previously saved anomaly scores within the configured numerical tolerance of \(10^{-8}\).
 
 | Validation | Result |
 |---|---:|
-| Expected scores | 120 |
+| Expected original scores | 120 |
 | Recomputed scores matched | 120 |
 | Integrity | PASS |
 
-The results show that replacing individual features can either reduce or increase anomaly scores depending on the activity and feature representation.
+Replacing an individual feature can either reduce or increase an anomaly score depending on the activity and feature representation. This is local sensitivity analysis, not SHAP attribution or causal inference.
 
-Source: [Feature perturbation summary](reports/session04/session04_feature_perturbation_summary.csv)
+Source: [Feature perturbation summary](reports/session04/session04_feature_perturbation_summary.csv).
 
-### 10.7 Scientific Interpretation
+### 10.7 Interpretation
 
-The experiments indicate that:
+The experiments indicate that feature representation and training-set composition influence Isolation Forest outputs. Some activity groups show consistent predictions across variants, while others are feature-sensitive. Univariate deviation statistics alone do not explain all multivariate outputs.
 
-1. Feature representation influences Isolation Forest prediction behavior.
-2. Training and evaluation data composition affect cross-session results.
-3. Some controlled activities show consistent predictions across variants.
-4. Other activities are highly feature-sensitive.
-5. Univariate deviation statistics alone do not explain all multivariate model outputs.
-6. Local feature replacement produces context-dependent score changes.
-
-These observations describe model behavior under controlled conditions. They do not establish confirmed attack detection effectiveness.
+All candidate rates describe model behavior under the specified controlled protocols. They are not accuracy, precision, recall, F1-score, or confirmed attack detection rates.
 
 ## 11. Installation
 
@@ -514,8 +402,8 @@ These observations describe model behavior under controlled conditions. They do 
 
 - Kali Linux or a compatible Linux environment.
 - Python 3.14.
-- Suricata 8.0.8 for network telemetry experiments.
 - Git.
+- Suricata 8.0.8 for network telemetry experiments.
 
 Clone the repository:
 
@@ -524,7 +412,7 @@ git clone https://github.com/hauhhuynhh-alt/HAA-Sec.git
 cd HAA-Sec
 ```
 
-Create a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
@@ -538,7 +426,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Verify Python:
+Check the Python version:
 
 ```bash
 python --version
@@ -546,7 +434,7 @@ python --version
 
 ## 12. Suricata Configuration
 
-Verify the Suricata installation:
+Verify Suricata:
 
 ```bash
 suricata --build-info
@@ -558,18 +446,14 @@ Validate the configuration:
 sudo suricata -T -c /etc/suricata/suricata.yaml
 ```
 
-The current experimental environment uses the `eth0` interface with AF_PACKET capture.
-
-Start foreground capture:
+The current experimental environment uses the `eth0` interface with AF_PACKET capture. Start a foreground capture:
 
 ```bash
 sudo suricata --af-packet=eth0 \
   -c /etc/suricata/suricata.yaml
 ```
 
-Run controlled experiments in a separate terminal while capture is active.
-
-Network interface names and Suricata configurations may differ across environments. Adjust them for the authorized research environment.
+Run controlled experiments in a separate terminal while capture is active. Interface names and Suricata configuration may differ between environments; adjust them for the authorized research environment.
 
 ## 13. Running the Project
 
@@ -602,21 +486,23 @@ Session 04:
 
 These experiment drivers generate controlled HTTP activity and require network connectivity to the configured test service.
 
-### 13.3 Session 03 Processing
+### 13.3 Session Processing
+
+Session 03:
 
 ```bash
 .venv/bin/python -m src.correlate_session03
 .venv/bin/python -m src.build_session03_feature_variants
 ```
 
-### 13.4 Session 04 Processing
+Session 04:
 
 ```bash
 .venv/bin/python -m src.correlate_session04
 .venv/bin/python -m src.build_session04_feature_variants
 ```
 
-### 13.5 Model Evaluation
+### 13.4 Model Evaluation and Post-Hoc Analysis
 
 Repeat-index holdout:
 
@@ -642,29 +528,39 @@ Feature deviation analysis:
 .venv/bin/python -m src.explain_session04_anomalies
 ```
 
-Local feature perturbation analysis:
+Local feature perturbation:
 
 ```bash
 .venv/bin/python -m src.perturb_session04_anomaly_features
 ```
 
-**Important:** These commands depend on their corresponding local EVE captures, experiment manifests, correlation outputs, feature matrices, and intermediate model results. The public repository does not contain the complete raw experimental datasets.
+**Important:** These commands depend on their corresponding local EVE captures, experiment manifests, correlation outputs, feature matrices, and intermediate evaluation results. The public repository does not contain the complete raw experimental datasets.
 
-## 14. Testing
+## 14. Testing and Continuous Integration
 
-Run the available automated tests:
+Run the available automated tests locally:
 
 ```bash
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -v
 ```
 
-The project also includes data integrity audits and experiment-specific validation scripts.
+The current test suite contains nine tests for the event-processing module. The GitHub Actions workflow is defined in `.github/workflows/python-tests.yml` and is triggered by pushes to `main`, pull requests targeting `main`, or manual dispatch.
+
+The workflow:
+
+1. Checks out the repository.
+2. Sets up Python 3.14.
+3. Installs dependencies from `requirements.txt`.
+4. Compiles Python modules under `src/` and `tests/`.
+5. Runs Pytest.
+
+The current workflow has completed successfully with all nine tests passing. CI validates compilation and the available unit tests; it does not run Suricata capture or the full data-dependent experimental pipeline.
 
 ## 15. Data Management and Privacy
 
 The repository separates source code and selected aggregated reports from local experimental data.
 
-The following files should remain local unless appropriately reviewed and anonymized:
+The following should remain local unless specifically reviewed and anonymized:
 
 - Raw Suricata EVE JSON logs.
 - PCAP and PCAPNG captures.
@@ -672,16 +568,12 @@ The following files should remain local unless appropriately reviewed and anonym
 - Raw experiment manifests.
 - Detailed model prediction records.
 - Local IP addresses and network configuration.
-- Private credentials, access tokens, and configuration files.
+- Credentials, access tokens, and private configuration files.
 - Local model artifacts and temporary processing outputs.
 
-The `.gitignore` file excludes raw data, processed data, local logs, virtual environments, and sensitive key files.
-
-Only selected aggregated experimental summaries are currently published under `reports/`.
+The `.gitignore` file excludes raw data, processed data, local logs, virtual environments, and sensitive key files. Only selected aggregated experimental summaries are published under `reports/`.
 
 ## 16. Research Limitations
-
-The current prototype has several limitations:
 
 1. Controlled HTTP experiments are not attack traffic.
 2. Independently verified normal/attack ground-truth labels are not available for the reported controlled datasets.
@@ -693,14 +585,12 @@ The current prototype has several limitations:
 8. Consensus among feature variants is not independent attack confirmation.
 9. Feature deviation analysis is descriptive rather than causal.
 10. Local feature perturbation may create feature combinations not observed in actual traffic.
-11. The current controlled virtualized environment does not establish production network performance.
+11. The controlled virtualized environment does not establish production network performance.
 12. LLM-assisted alert analysis and automated incident response are not implemented in the current experimental pipeline.
-
-These limitations must be considered when interpreting the reported findings.
 
 ## 17. Future Research Directions
 
-Future research will investigate:
+Future work will investigate:
 
 - Larger controlled datasets.
 - Independently verified benign and malicious traffic.
@@ -713,19 +603,15 @@ Future research will investigate:
 - Human-in-the-loop alert triage.
 - Safe and controlled incident response evaluation.
 
-The longer-term objective is to investigate how signature-based detection, machine learning, and AI-assisted analysis can complement each other within a unified cybersecurity architecture.
+The long-term objective is to investigate how signature-based detection, machine learning, and AI-assisted analysis can complement one another within a unified cybersecurity architecture.
 
 ## 18. Authorized Use
 
 HAA-Sec is intended for cybersecurity research, education, and authorized laboratory experimentation.
 
-Users must only capture, inspect, or test networks and systems that they own or are explicitly authorized to assess.
-
-Users are responsible for complying with applicable laws, security policies, and data-protection requirements.
+Users must only capture, inspect, or test networks and systems that they own or are explicitly authorized to assess. Users are responsible for complying with applicable laws, security policies, and data-protection requirements.
 
 ## 19. Project Status
-
-HAA-Sec is under active research and development.
 
 | Component | Status |
 |---|---|
@@ -745,6 +631,5 @@ HAA-Sec is under active research and development.
 
 ---
 
-**Project:** HAA-Sec — Hybrid AI-Assisted Security
-
+**Project:** HAA-Sec — Hybrid AI-Assisted Security  
 **Repository:** https://github.com/hauhhuynhh-alt/HAA-Sec
