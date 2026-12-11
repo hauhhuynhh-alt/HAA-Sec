@@ -157,9 +157,9 @@ The FLOW feature output does not include source and destination IP address colum
 
 The processor first attempts to calculate duration using the FLOW start and end timestamps:
 
-\[
+$$
 D = t_{\text{end}} - t_{\text{start}}
-\]
+$$
 
 If a valid non-negative interval is unavailable, it attempts to use Suricata's `flow.age` value.
 
@@ -169,17 +169,17 @@ Invalid or unavailable duration values are represented as missing values.
 
 The total number of packets is calculated as:
 
-\[
+$$
 P_{\text{total}} =
 P_{\text{server}} + P_{\text{client}}
-\]
+$$
 
 The total number of bytes is:
 
-\[
+$$
 B_{\text{total}} =
 B_{\text{server}} + B_{\text{client}}
-\]
+$$
 
 Where:
 
@@ -192,13 +192,13 @@ Where:
 
 When the calculated duration is greater than zero:
 
-\[
+$$
 PPS = \frac{P_{\text{total}}}{D}
-\]
+$$
 
-\[
+$$
 BPS = \frac{B_{\text{total}}}{D}
-\]
+$$
 
 If duration is zero or unavailable, the corresponding rate features are left missing.
 
@@ -279,9 +279,9 @@ The TLS event timestamp must fall within the experiment interval, allowing a one
 
 For an experiment with start time \(t_s\) and finish time \(t_f\), a TLS event is considered a candidate when:
 
-\[
+$$
 t_s - 1s \leq t_{\text{TLS}} \leq t_f + 1s
-\]
+$$
 
 The TLS timestamp is used to identify the corresponding HTTP experiment.
 
@@ -310,15 +310,15 @@ A one-second tolerance is applied to the request interval.
 
 The FLOW is considered temporally overlapping when:
 
-\[
+$$
 t_{\text{flow,start}} \leq t_{\text{request,end}} + 1s
-\]
+$$
 
 and
 
-\[
+$$
 t_{\text{flow,end}} \geq t_{\text{request,start}} - 1s
-\]
+$$
 
 A successful correlation receives:
 
@@ -432,39 +432,39 @@ The feature builder calculates four derived features.
 
 **Total packets**
 
-\[
+$$
 P_{\text{total}} =
 P_{\text{server}} + P_{\text{client}}
-\]
+$$
 
 **Total bytes**
 
-\[
+$$
 B_{\text{total}} =
 B_{\text{server}} + B_{\text{client}}
-\]
+$$
 
 **Mean packet size**
 
-\[
+$$
 MPS = \frac{B_{\text{total}}}{P_{\text{total}}}
-\]
+$$
 
 **Packet direction balance**
 
-\[
+$$
 PDB =
 \frac{P_{\text{server}}-P_{\text{client}}}
 {P_{\text{total}}}
-\]
+$$
 
 **Byte direction balance**
 
-\[
+$$
 BDB =
 \frac{B_{\text{server}}-B_{\text{client}}}
 {B_{\text{total}}}
-\]
+$$
 
 These directional balance features describe the relative difference between traffic transmitted to the server and traffic transmitted to the client.
 

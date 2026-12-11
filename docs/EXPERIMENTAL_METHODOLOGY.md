@@ -164,19 +164,19 @@ Variant B contains three features:
 
 The derived features are:
 
-\[
+$$
 P_{\text{total}} =
 P_{\text{server}} + P_{\text{client}}
-\]
+$$
 
-\[
+$$
 B_{\text{total}} =
 B_{\text{server}} + B_{\text{client}}
-\]
+$$
 
-\[
+$$
 MPS = \frac{B_{\text{total}}}{P_{\text{total}}}
-\]
+$$
 
 This representation focuses on connection duration, total packet volume, and average packet size.
 
@@ -191,17 +191,17 @@ Variant C contains four features:
 
 The directional balance features are calculated as:
 
-\[
+$$
 PDB =
 \frac{P_{\text{server}} - P_{\text{client}}}
 {P_{\text{total}}}
-\]
+$$
 
-\[
+$$
 BDB =
 \frac{B_{\text{server}} - B_{\text{client}}}
 {B_{\text{total}}}
-\]
+$$
 
 Positive and negative values represent differences in traffic direction.
 
@@ -239,9 +239,9 @@ The experimental pipelines apply logarithmic preprocessing to non-negative featu
 
 For a non-negative feature \(x\), the transformation is:
 
-\[
+$$
 x' = \log(1+x)
-\]
+$$
 
 The transformations used in the current experiments are:
 
@@ -433,20 +433,20 @@ For each evaluation observation:
 
 For an observation \(x\) and feature \(j\), the modified observation is:
 
-\[
+$$
 x'_k =
 \begin{cases}
 \operatorname{median}(X_{train,j}), & k=j \\
 x_k, & k \ne j
 \end{cases}
-\]
+$$
 
 The score change is:
 
-\[
+$$
 \Delta S_j =
 S(x) - S(x'_j)
-\]
+$$
 
 Where:
 

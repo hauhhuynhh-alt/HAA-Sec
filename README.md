@@ -237,33 +237,33 @@ Feature count: **4**.
 
 Total packets:
 
-\[
+$$
 P_{total}=P_{server}+P_{client}
-\]
+$$
 
 Total bytes:
 
-\[
+$$
 B_{total}=B_{server}+B_{client}
-\]
+$$
 
 Mean packet size:
 
-\[
+$$
 MPS=\frac{B_{total}}{P_{total}}
-\]
+$$
 
 Packet direction balance:
 
-\[
+$$
 PDB=\frac{P_{server}-P_{client}}{P_{total}}
-\]
+$$
 
 Byte direction balance:
 
-\[
+$$
 BDB=\frac{B_{server}-B_{client}}{B_{total}}
-\]
+$$
 
 Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and timestamps are retained as metadata for traceability and auditing. They are not used as model input features in the documented feature matrices.
 
@@ -273,9 +273,9 @@ Experiment identifiers, FLOW identifiers, HTTP methods, payload sizes, and times
 
 Isolation Forest is used as an unsupervised anomaly detection algorithm. The experimental pipelines apply logarithmic preprocessing to non-negative features:
 
-\[
+$$
 x'=\log(1+x)
-\]
+$$
 
 For Variant C, signed directional balance features remain on their original scale. Preprocessing and model fitting are performed separately for the corresponding evaluation training sets or folds.
 

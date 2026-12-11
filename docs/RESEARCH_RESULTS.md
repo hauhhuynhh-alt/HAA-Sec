@@ -248,9 +248,9 @@ Consensus analysis compares predictions from variants A, B, and C for the same 4
 
 This produces:
 
-\[
+$$
 40 \times 3 = 120
-\]
+$$
 
 prediction records.
 
@@ -389,9 +389,9 @@ For each held-out observation:
 
 The score change is defined as:
 
-\[
+$$
 \Delta S_j = S(x) - S(x'_j)
-\]
+$$
 
 Where:
 
